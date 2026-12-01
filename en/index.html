@@ -714,7 +714,7 @@ document.querySelector('#main').addEventListener('change',e=>{const input=e.targ
 window.addEventListener('online',()=>{if(premiumDirty)flushPremium()});
 
 // Public card metadata only. Full lessons are fetched under product-scoped RLS.
-const BONUS_CATALOG=[{id:'caseos',scope:'bonus_caseos',checkout:'https://go.centerpag.com/PPU38CQH23T',title:'No More Tonsil Stones!',image:'./assets/bonus-caseos.webp'},{id:'blanqueamiento',scope:'bonus_dientes',checkout:'https://go.centerpag.com/PPU38CQH241',title:'Brighter Teeth',image:'./assets/bonus-blanqueamiento.webp'}];
+const BONUS_CATALOG=[{id:'caseos',scope:'bonus_caseos',checkout:'https://go.centerpag.com/PPU38CQI5S9',title:'No More Tonsil Stones!',image:'./assets/bonus-caseos.webp'},{id:'blanqueamiento',scope:'bonus_dientes',checkout:'https://go.centerpag.com/PPU38CQI5SH',title:'Brighter Teeth',image:'./assets/bonus-blanqueamiento.webp'}];
 // Sales pages for complements (shown only to people who have not bought them).
 const BONUS_ALIASES={dientes:'blanqueamiento','dientes-claros':'blanqueamiento'};
 function bonusRouteId(){const raw=(location.hash||'').split('/')[1]||'';return BONUS_ALIASES[raw]||raw}
