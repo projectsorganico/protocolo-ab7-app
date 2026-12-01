@@ -768,7 +768,7 @@ let adminState=adminEmpty();
 const ADM_TABS=[['numeros','Números'],['lucia','Lucía'],['oferta','Oferta'],['assinantes','Assinantes']];
 const admMoney=v=>'US$ '+Number(v||0).toFixed(2).replace('.',',');
 const admDate=v=>v?new Date(v).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
-const ADM_PRODUCTS={program:'Halitus AB7',adaptacion:'Protocol',bonus_caseos:'Cáseos',bonus_dientes:'Brighter Teeth',lucia:'Lucía'};
+const ADM_PRODUCTS={program:'Halitus AB7',adaptacion:'Protocol',bonus_caseos:'Cáseos',bonus_dientes:'Brighter Teeth',lucia:'Lucía',en_sub:'Assinatura EN'};
 async function adminLoad(force){const t=adminState.tab;if(adminState.loading)return;const need=t==='numeros'?'overview':t==='assinantes'?'subs':'config';if(adminState[need]&&!force)return;adminState.loading=true;adminState.error='';adminRefresh();try{const fn={overview:'ab7_admin_overview',subs:'ab7_admin_subscribers',config:'ab7_admin_get_config'}[need];const {data,error}=await authClient.rpc(fn);if(error)throw error;adminState[need]=data}catch{adminState.error='Não foi possível carregar. Tente de novo.'}finally{adminState.loading=false;adminRefresh()}}
 function adminPage(){setTimeout(()=>adminLoad(false),0);return `<div class="adm"><h1>Painel admin</h1><div class="adm-tabs">${ADM_TABS.map(([id,l])=>`<button data-adm-tab="${id}" class="${adminState.tab===id?'on':''}">${l}</button>`).join('')}</div><div id="adm-body">${adminBody()}</div></div>`}
 function adminRefresh(){const b=document.querySelector('#adm-body');if(b)b.innerHTML=adminBody();document.querySelectorAll('[data-adm-tab]').forEach(x=>x.classList.toggle('on',x.dataset.admTab===adminState.tab))}
